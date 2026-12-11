@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sharp Quiz App</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <h1 class="logo">Quiz Me<span>.</span></h1>
+        <p class="tagline">Test yourself across any subject</p>
+      </header>
+
+      <section class="card" id="setup-screen">
+        <div class="section-head">
+          <h2>1. Pick your subjects</h2>
+          <div class="head-actions">
+            <button class="text-btn" id="select-all">Select all</button>
+            <button class="text-btn" id="clear-subjects">Clear</button>
+          </div>
+        </div>
+        <div class="subject-grid" id="subject-grid"></div>
+
+        <h2 class="section-title">2. How many questions?</h2>
+        <div class="chips" id="count-options">
+          <button class="chip" data-count="5">5</button>
+          <button class="chip" data-count="10">10</button>
+          <button class="chip" data-count="15">15</button>
+          <button class="chip" data-count="20">20</button>
+        </div>
+
+        <h2 class="section-title">3. Time per question</h2>
+        <div class="chips" id="timer-options">
+          <button class="chip" data-time="0">No timer</button>
+          <button class="chip" data-time="15">15 seconds</button>
+          <button class="chip" data-time="30">30 seconds</button>
+        </div>
+
+        <div class="setup-footer">
+          <div>
+            <p class="setup-summary" id="setup-summary"></p>
+            <p class="best-score" id="best-score"></p>
+          </div>
+          <button class="primary-btn" id="start-btn">Start quiz →</button>
+        </div>
+      </section>
+
+      <section class="card" id="quiz-screen" hidden>
+        <div class="quiz-top">
+          <span class="question-counter" id="question-counter"></span>
+          <div class="quiz-top-right">
+            <span class="timer-badge" id="timer-badge"></span>
+            <button class="text-btn" id="quit-btn">Quit</button>
+          </div>
+        </div>
+
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <span class="subject-tag" id="subject-tag"></span>
+        <h2 class="question-text" id="question-text"></h2>
+
+        <ul class="options" id="options"></ul>
+
+        <div class="feedback" id="feedback" hidden>
+          <p class="feedback-title" id="feedback-title"></p>
+          <p class="feedback-text" id="feedback-text"></p>
+        </div>
+
+        <button class="primary-btn next-btn" id="next-btn" hidden>
+          Next question →
+        </button>
+        <p class="key-hint">Tip: press 1–4 to answer and Enter to continue</p>
+      </section>
+
+      <section class="card" id="results-screen" hidden>
+        <div class="results-top">
+          <div class="score-ring" id="score-ring">
+            <div class="score-inner">
+              <span class="score-text" id="score-text"></span>
+              <span class="score-percent" id="score-percent"></span>
+            </div>
+          </div>
+          <div>
+            <p class="new-best" id="new-best" hidden>🏆 New best score!</p>
+            <h2 class="score-message" id="score-message"></h2>
+            <div class="results-actions">
+              <button class="primary-btn" id="retry-btn">Try again</button>
+              <button class="secondary-btn" id="new-quiz-btn">New quiz</button>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="section-title">By subject</h3>
+        <ul class="breakdown" id="breakdown"></ul>
+
+        <h3 class="section-title">Review your answers</h3>
+        <ol class="review" id="review"></ol>
+      </section>
+    </main>
+
+    <p class="credit">Built by Abiodun Ajayi</p>
+
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

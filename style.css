@@ -1,0 +1,614 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --purple: #5b3df5;
+  --purple-dark: #3f27c9;
+  --purple-soft: #f1edff;
+  --purple-line: #e4ddff;
+  --yellow: #ffd23f;
+  --ink: #1a1530;
+  --muted: #6b6680;
+  --white: #ffffff;
+  --green: #17a865;
+  --green-soft: #e6f8ef;
+  --red: #e5484d;
+  --red-soft: #fdecec;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 2rem 1rem;
+  background:
+    radial-gradient(
+      circle at 15% 10%,
+      rgba(255, 210, 63, 0.25),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 85% 90%,
+      rgba(255, 255, 255, 0.15),
+      transparent 35%
+    ),
+    var(--purple);
+  color: var(--ink);
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+}
+
+.app {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.app-header {
+  color: var(--white);
+  text-align: center;
+}
+
+.logo {
+  font-size: 2.75rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.logo span {
+  color: var(--yellow);
+}
+
+.tagline {
+  opacity: 0.85;
+}
+
+.card {
+  padding: 2rem;
+  background: var(--white);
+  border-radius: 28px;
+  box-shadow: 0 24px 60px rgba(20, 10, 80, 0.35);
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.section-head h2,
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.section-title {
+  margin: 1.75rem 0 0.85rem;
+}
+
+.head-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.text-btn {
+  background: none;
+  border: none;
+  color: var(--purple);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.text-btn:hover {
+  text-decoration: underline;
+}
+
+.primary-btn,
+.secondary-btn {
+  padding: 0.9rem 1.5rem;
+  border: none;
+  border-radius: 14px;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    transform 0.1s,
+    background-color 0.2s;
+}
+
+.primary-btn {
+  background: var(--purple);
+  color: var(--white);
+}
+
+.primary-btn:hover:not(:disabled) {
+  background: var(--purple-dark);
+}
+
+.primary-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.primary-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.secondary-btn {
+  background: var(--purple-soft);
+  color: var(--purple);
+}
+
+.secondary-btn:hover {
+  background: var(--purple-line);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.75rem;
+}
+
+.subject-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  padding: 1rem;
+  border: 2px solid var(--purple-line);
+  border-radius: 18px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s,
+    transform 0.1s;
+}
+
+.subject-card:hover {
+  border-color: var(--purple);
+}
+
+.subject-card:active {
+  transform: scale(0.97);
+}
+
+.subject-card.is-selected {
+  border-color: var(--purple);
+  background: var(--purple-soft);
+}
+
+/* The tick in the corner of a selected subject */
+.subject-card.is-selected::after {
+  content: "✓";
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--purple);
+  color: var(--white);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.subject-icon {
+  font-size: 1.6rem;
+}
+
+.subject-name {
+  font-weight: 800;
+}
+
+.subject-count {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  padding: 0.55rem 1.1rem;
+  border: 2px solid var(--purple-line);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip.is-selected {
+  border-color: var(--purple);
+  background: var(--purple);
+  color: var(--white);
+}
+
+.setup-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 2px dashed var(--purple-line);
+}
+
+.setup-summary {
+  font-weight: 600;
+}
+
+.best-score {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* =========================================
+   6. Quiz screen
+   ========================================= */
+.quiz-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.quiz-top-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.question-counter {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.timer-badge {
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--purple-soft);
+  color: var(--purple);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums; /* stops the numbers jumping around */
+}
+
+.timer-badge.is-low {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.progress-bar {
+  height: 8px;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  background: var(--purple-soft);
+  border-radius: 999px;
+}
+
+.progress-fill {
+  width: 0;
+  height: 100%;
+  background: var(--purple);
+  border-radius: inherit;
+  transition: width 0.3s ease;
+}
+
+.subject-tag {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: var(--yellow);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.question-text {
+  margin: 0.75rem 0 1.5rem;
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+.options {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.9rem 1rem;
+  border: 2px solid var(--purple-line);
+  border-radius: 16px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.05rem;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+}
+
+.option:hover:not(:disabled) {
+  border-color: var(--purple);
+  background: var(--purple-soft);
+}
+
+.option:disabled {
+  cursor: default;
+}
+
+.option-letter {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--purple-soft);
+  color: var(--purple);
+  font-weight: 800;
+}
+
+.option.is-correct {
+  border-color: var(--green);
+  background: var(--green-soft);
+}
+
+.option.is-correct .option-letter {
+  background: var(--green);
+  color: var(--white);
+}
+
+.option.is-wrong {
+  border-color: var(--red);
+  background: var(--red-soft);
+}
+
+.option.is-wrong .option-letter {
+  background: var(--red);
+  color: var(--white);
+}
+
+.feedback {
+  margin-top: 1.25rem;
+  padding: 1rem 1.25rem;
+  border-radius: 16px;
+  background: var(--red-soft);
+}
+
+.feedback.is-correct {
+  background: var(--green-soft);
+}
+
+.feedback-title {
+  font-weight: 800;
+}
+
+.feedback-text {
+  margin-top: 0.25rem;
+  color: var(--muted);
+}
+
+.next-btn {
+  width: 100%;
+  margin-top: 1.25rem;
+}
+
+.key-hint {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+/* =========================================
+   7. Results screen
+   ========================================= */
+.results-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+/* A circle filled in proportion to the score, using conic-gradient */
+.score-ring {
+  --percent: 0;
+  width: 160px;
+  height: 160px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--purple) calc(var(--percent) * 1%),
+    var(--purple-soft) 0
+  );
+}
+
+.score-inner {
+  width: 124px;
+  height: 124px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--white);
+}
+
+.score-text {
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.score-percent {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.new-best {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: var(--yellow);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.score-message {
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.results-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.breakdown {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.breakdown-row {
+  display: grid;
+  grid-template-columns: 9rem 1fr 3rem;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 600;
+}
+
+.breakdown-track {
+  height: 10px;
+  overflow: hidden;
+  background: var(--purple-soft);
+  border-radius: 999px;
+}
+
+.breakdown-fill {
+  height: 100%;
+  background: var(--purple);
+  border-radius: inherit;
+}
+
+.breakdown-score {
+  color: var(--muted);
+  text-align: right;
+}
+
+.review {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.review-item {
+  padding: 0.85rem 1rem;
+  border-left: 4px solid var(--green);
+  border-radius: 12px;
+  background: var(--green-soft);
+}
+
+.review-item.is-wrong {
+  border-left-color: var(--red);
+  background: var(--red-soft);
+}
+
+.review-question {
+  font-weight: 600;
+}
+
+.review-answer {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* =========================================
+   8. Footer and small screens
+   ========================================= */
+.credit {
+  color: var(--white);
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+@media (max-width: 520px) {
+  .card {
+    padding: 1.25rem;
+    border-radius: 22px;
+  }
+
+  .logo {
+    font-size: 2.25rem;
+  }
+
+  .subject-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .question-text {
+    font-size: 1.25rem;
+  }
+
+  .setup-footer .primary-btn {
+    width: 100%;
+  }
+
+  .breakdown-row {
+    grid-template-columns: 6.5rem 1fr 2.5rem;
+    font-size: 0.9rem;
+  }
+
+  .results-top {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .results-actions {
+    justify-content: center;
+  }
+}
